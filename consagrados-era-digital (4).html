@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consagrados en la Red · Habitando el Mundo Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --deep: #1A1A2E;
+    --gold: #C9A84C;
+    --rust: #B85C38;
+    --sage: #4A7C6F;
+    --sky: #5B8FB9;
+    --light: #EEF4F0;
+    --danger: #C0392B;
+    --warn: #E67E22;
+    --purple: #7B5EA7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    background: var(--cream);
+    color: var(--deep);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 999;
+    background: rgba(26,26,46,0.97);
+    backdrop-filter: blur(12px);
+    height: 68px;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto;
+    height: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    position: relative;
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex; gap: 0; list-style: none;
+    align-items: center;
+  }
+
+  .nav-links > li {
+    position: relative;
+  }
+
+  .nav-links > li > a,
+  .nav-links > li > button {
+    color: rgba(245,240,232,0.75);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.55rem 0.9rem;
+    display: flex; align-items: center; gap: 0.3rem;
+    background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: color 0.25s;
+    white-space: nowrap;
+  }
+
+  .nav-links > li > a:hover,
+  .nav-links > li > button:hover { color: var(--gold); }
+
+  /* no dropdowns */
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+    padding: 7rem 2rem 5rem;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.25; }
+  .orb1 { width: 550px; height: 550px; background: var(--sky); top: -150px; right: -100px; animation: floatAnim 9s ease-in-out infinite; }
+  .orb2 { width: 350px; height: 350px; background: var(--rust); bottom: -50px; left: 15%; animation: floatAnim 11s ease-in-out infinite reverse; }
+
+  @keyframes floatAnim {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-28px); }
+  }
+
+  .hero-content {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 0.45rem 1.1rem;
+    border-radius: 100px;
+    margin-bottom: 1.75rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--gold); }
+
+  .hero p {
+    color: rgba(245,240,232,0.72);
+    font-size: 1.18rem;
+    line-height: 1.75;
+    margin-bottom: 2.25rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold); color: var(--deep);
+    padding: 0.9rem 2.2rem; border-radius: 8px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: all 0.3s; display: inline-block;
+  }
+  .btn-primary:hover { background: #ddb85e; transform: translateY(-2px); }
+
+  .btn-ghost {
+    border: 1px solid rgba(245,240,232,0.3); color: var(--cream);
+    padding: 0.9rem 2.2rem; border-radius: 8px;
+    text-decoration: none; font-size: 0.95rem;
+    transition: all 0.3s; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .verse-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 18px; padding: 2.25rem;
+    backdrop-filter: blur(10px);
+    position: relative; overflow: hidden;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .verse-card::before {
+    content: '"';
+    position: absolute; top: -15px; left: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem; color: var(--gold); opacity: 0.1; line-height: 1;
+  }
+
+  .verse-card p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1.25rem;
+    color: var(--cream); line-height: 1.65; margin-bottom: 1.1rem;
+  }
+
+  .verse-card .ref {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem; color: var(--gold); letter-spacing: 0.1em;
+  }
+
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 1.5rem;
+  }
+
+  .stat-item {
+    text-align: center; padding: 1.1rem;
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px; border: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.6rem; color: var(--gold); display: block;
+  }
+
+  .stat-label {
+    font-size: 0.72rem; color: rgba(245,240,232,0.5);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin-top: 0.3rem; display: block;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── COMMON ─── */
+  section { padding: 5.5rem 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.85rem; display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.2; margin-bottom: 1.1rem;
+  }
+
+  .section-sub {
+    font-size: 1.1rem; color: #111; line-height: 1.75; max-width: 640px;
+  }
+
+  /* ─── TICKER ─── */
+  .manifesto {
+    background: var(--deep); padding: 2.75rem 0; overflow: hidden;
+  }
+
+  .manifesto-inner {
+    display: flex; gap: 4rem;
+    animation: ticker 35s linear infinite; white-space: nowrap;
+  }
+
+  .manifesto-item {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-style: italic;
+    color: rgba(245,240,232,0.55); flex-shrink: 0;
+  }
+
+  .manifesto-item span { color: var(--gold); margin: 0 1rem; }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── OPORTUNIDADES ─── */
+  .oportunidades { background: var(--light); }
+
+  .opport-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.75rem; margin-top: 3rem;
+  }
+
+  .opport-card {
+    background: white; border-radius: 18px; padding: 2.25rem;
+    border: 1px solid rgba(74,124,111,0.15);
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+
+  .opport-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, var(--sage), var(--sky));
+  }
+
+  .opport-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+
+  .opport-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--sage), var(--sky));
+    border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 1.35rem;
+  }
+
+  .opport-card h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 0.85rem; }
+  .opport-card p { font-size: 0.97rem; color: #111; line-height: 1.7; }
+
+  .tag-positive {
+    display: inline-block;
+    background: rgba(74,124,111,0.1); color: var(--sage);
+    font-size: 0.72rem; padding: 0.28rem 0.85rem;
+    border-radius: 100px; font-family: 'Space Mono', monospace;
+    margin-top: 1.1rem; letter-spacing: 0.05em;
+  }
+
+  /* ─── PELIGROS ─── */
+  .peligros { background: white; }
+
+  .danger-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.75rem; margin-top: 3rem;
+  }
+
+  .danger-card {
+    background: white; border-radius: 18px; padding: 2.25rem;
+    border: 1px solid rgba(192,57,43,0.18); position: relative;
+    overflow: hidden; transition: all 0.3s;
+  }
+
+  .danger-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, var(--danger), var(--warn));
+  }
+
+  .danger-card:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(192,57,43,0.08); }
+
+  .danger-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, rgba(192,57,43,0.12), rgba(230,126,34,0.12));
+    border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 1.35rem;
+    border: 1px solid rgba(192,57,43,0.18);
+  }
+
+  .danger-card h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 0.85rem; color: var(--danger); }
+  .danger-card p { font-size: 0.97rem; color: #111; line-height: 1.7; }
+
+  .tag-danger {
+    display: inline-block;
+    background: rgba(192,57,43,0.07); color: var(--danger);
+    font-size: 0.72rem; padding: 0.28rem 0.85rem;
+    border-radius: 100px; font-family: 'Space Mono', monospace;
+    margin-top: 1.1rem; letter-spacing: 0.05em;
+  }
+
+  /* ─── HERRAMIENTAS ─── */
+  .herramientas { background: var(--deep); color: var(--cream); }
+  .herramientas .section-title { color: var(--cream); }
+  .herramientas .section-sub { color: rgba(245,240,232,0.65); }
+
+  /* herr-tabs removed - content now always visible */
+
+  .herr-block { display: block; margin-top: 3rem; }
+
+  .herr-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+    margin: 3rem 0;
+  }
+
+  .desaf-block { display: block; margin-top: 3rem; }
+
+  .desaf-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(192,57,43,0.35), transparent);
+    margin: 3rem 0;
+  }
+
+  .herr-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    gap: 1.5rem;
+  }
+
+  .herr-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 2rem;
+    transition: all 0.3s;
+  }
+
+  .herr-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-4px);
+  }
+
+  .herr-card-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+  .herr-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--cream); margin-bottom: 0.7rem;
+  }
+
+  .herr-card p { font-size: 0.95rem; color: rgba(245,240,232,0.65); line-height: 1.7; }
+
+  .herr-card .herr-tips {
+    margin-top: 1.25rem; list-style: none;
+    display: flex; flex-direction: column; gap: 0.55rem;
+  }
+
+  .herr-tips li {
+    font-size: 0.88rem; color: rgba(245,240,232,0.6);
+    padding-left: 1.3rem; position: relative; line-height: 1.5;
+  }
+
+  .herr-tips li::before { content: '→'; position: absolute; left: 0; color: var(--gold); }
+
+  .herr-tag {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); font-size: 0.7rem;
+    padding: 0.25rem 0.8rem; border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+    margin-top: 1rem; letter-spacing: 0.06em;
+  }
+
+  .herr-big-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px; padding: 2.5rem;
+    margin-bottom: 2rem;
+    display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; align-items: start;
+  }
+
+  .herr-big-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .herr-big-card p { font-size: 1rem; color: rgba(245,240,232,0.7); line-height: 1.75; }
+
+  .herr-big-icon { font-size: 4rem; text-align: center; padding-top: 0.5rem; }
+
+  /* ─── DESAFÍOS ─── */
+  .desafios { background: linear-gradient(135deg, #1a0a0a 0%, #2e1a1a 50%, #1a0e2e 100%); color: var(--cream); }
+  .desafios .section-title { color: var(--cream); }
+  .desafios .section-sub { color: rgba(245,240,232,0.65); }
+
+  /* desafios-nav removed - content now always visible */
+
+  /* desaf-block always visible - see .desaf-block above */
+
+  .desaf-hero {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(192,57,43,0.25);
+    border-left: 4px solid var(--danger);
+    border-radius: 16px; padding: 2.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .desaf-hero h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem; color: #ff8a80; margin-bottom: 0.9rem;
+  }
+
+  .desaf-hero p { font-size: 1.05rem; color: rgba(245,240,232,0.75); line-height: 1.75; }
+
+  .desaf-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(270px,1fr));
+    gap: 1.5rem; margin-top: 1.5rem;
+  }
+
+  .desaf-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 1.85rem;
+    transition: all 0.3s;
+  }
+
+  .desaf-card:hover {
+    border-color: rgba(192,57,43,0.35);
+    background: rgba(192,57,43,0.06);
+  }
+
+  .desaf-card-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem; color: var(--danger);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 0.5rem; display: block;
+  }
+
+  .desaf-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; color: var(--cream);
+    margin-bottom: 0.75rem;
+  }
+
+  .desaf-card p { font-size: 0.93rem; color: rgba(245,240,232,0.6); line-height: 1.65; }
+
+  .desaf-respuesta {
+    background: rgba(74,124,111,0.12);
+    border: 1px solid rgba(74,124,111,0.25);
+    border-radius: 12px; padding: 1.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .desaf-respuesta strong {
+    display: block; color: #7ecfc0; font-size: 0.8rem;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 0.5rem; font-family: 'Space Mono', monospace;
+  }
+
+  .desaf-respuesta p { font-size: 0.9rem; color: rgba(245,240,232,0.7); line-height: 1.65; }
+
+  /* ─── ITINERARIO ─── */
+  .itinerario { background: var(--deep); color: var(--cream); }
+  .itinerario .section-title { color: var(--cream); }
+  .itinerario .section-sub { color: rgba(245,240,232,0.6); }
+
+  .timeline { margin-top: 3rem; position: relative; }
+
+  .timeline::before {
+    content: ''; position: absolute; left: 24px; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item { display: flex; gap: 2rem; padding: 0 0 3.5rem 0; position: relative; }
+
+  .timeline-dot {
+    width: 48px; height: 48px; border-radius: 50%; background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem; flex-shrink: 0; position: relative; z-index: 2;
+    box-shadow: 0 0 20px rgba(201,168,76,0.4);
+  }
+
+  .timeline-body { padding-top: 0.5rem; flex: 1; }
+
+  .timeline-step {
+    font-family: 'Space Mono', monospace; font-size: 0.65rem;
+    color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.4rem;
+  }
+
+  .timeline-body h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--cream); margin-bottom: 0.8rem; }
+  .timeline-body p { color: rgba(245,240,232,0.65); font-size: 1rem; line-height: 1.75; margin-bottom: 1rem; }
+
+  .timeline-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .pill {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.22);
+    color: rgba(245,240,232,0.7); font-size: 0.78rem;
+    padding: 0.35rem 0.9rem; border-radius: 100px;
+  }
+
+  /* ─── ORACION ─── */
+  .oracion { background: var(--cream); }
+
+  .prayer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+
+  .prayer-card {
+    background: white; border-radius: 20px; padding: 2.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .prayer-card.featured {
+    background: linear-gradient(135deg, var(--deep), #2d2d4e);
+    color: var(--cream); grid-column: span 2;
+  }
+
+  .prayer-number {
+    font-family: 'Space Mono', monospace; font-size: 2.8rem;
+    color: var(--gold); opacity: 0.25; line-height: 1; margin-bottom: -0.5rem;
+  }
+
+  .prayer-card h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; margin-bottom: 1rem; }
+  .prayer-card.featured h3 { color: var(--cream); }
+
+  .prayer-steps { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+
+  .prayer-steps li { display: flex; gap: 0.75rem; align-items: flex-start; font-size: 0.97rem; color: #111; line-height: 1.65; }
+  .prayer-card.featured .prayer-steps li { color: rgba(245,240,232,0.75); }
+  .prayer-steps li::before { content: '→'; color: var(--gold); flex-shrink: 0; margin-top: 0.15rem; }
+
+  /* ─── CLAVES ─── */
+  .claves { background: var(--light); }
+
+  .claves-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.25rem; margin-top: 3rem;
+  }
+
+  .clave-item {
+    background: white; border-radius: 14px; padding: 1.85rem;
+    text-align: center; transition: all 0.3s; border: 1px solid transparent; cursor: default;
+  }
+
+  .clave-item:hover { border-color: var(--gold); transform: scale(1.03); box-shadow: 0 10px 30px rgba(201,168,76,0.1); }
+  .clave-emoji { font-size: 2.6rem; margin-bottom: 1rem; display: block; }
+  .clave-item h4 { font-family: 'Playfair Display', serif; font-size: 1.08rem; margin-bottom: 0.55rem; }
+  .clave-item p { font-size: 0.9rem; color: #111; line-height: 1.6; }
+
+  /* ─── MISION ─── */
+  .mision {
+    background: linear-gradient(135deg, var(--sage) 0%, var(--sky) 100%);
+    color: white; padding: 5.5rem 2rem;
+  }
+
+  .mision .section-label { color: rgba(255,255,255,0.7); }
+  .mision .section-title { color: white; }
+  .mision .section-sub { color: rgba(255,255,255,0.8); }
+
+  .mision-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+
+  .mision-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px; padding: 2rem;
+    backdrop-filter: blur(10px); transition: all 0.3s;
+  }
+
+  .mision-card:hover { background: rgba(255,255,255,0.18); transform: translateY(-4px); }
+  .mision-card h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 0.8rem; color: white; }
+  .mision-card p { font-size: 0.97rem; color: rgba(255,255,255,0.82); line-height: 1.7; }
+  .mision-icon { font-size: 2.1rem; margin-bottom: 1.1rem; display: block; }
+
+  /* ─── PROPUESTAS ─── */
+  .propuestas { background: white; }
+
+  .prop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 2rem; margin-top: 3rem; }
+
+  .prop-card { border-radius: 18px; padding: 2.25rem; position: relative; overflow: hidden; }
+  .prop-card.verde { background: rgba(74,124,111,0.06); border: 1px solid rgba(74,124,111,0.2); }
+  .prop-card.azul { background: rgba(91,143,185,0.06); border: 1px solid rgba(91,143,185,0.2); }
+  .prop-card.dorado { background: rgba(201,168,76,0.07); border: 1px solid rgba(201,168,76,0.2); }
+
+  .prop-week { font-family: 'Space Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1.1rem; opacity: 0.8; }
+  .prop-card.verde .prop-week { color: var(--sage); }
+  .prop-card.azul .prop-week { color: var(--sky); }
+  .prop-card.dorado .prop-week { color: var(--gold); }
+  .prop-card h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 1.1rem; }
+
+  .prop-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .prop-list li { font-size: 0.97rem; color: #111; padding-left: 1.4rem; position: relative; line-height: 1.55; }
+  .prop-list li::before { content: '✓'; position: absolute; left: 0; font-weight: 700; }
+  .prop-card.verde .prop-list li::before { color: var(--sage); }
+  .prop-card.azul .prop-list li::before { color: var(--sky); }
+  .prop-card.dorado .prop-list li::before { color: var(--gold); }
+
+  /* ─── FORMACION ─── */
+  .formacion { background: var(--light); }
+
+  .form-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; margin-top: 2rem; }
+
+  .tab-btn {
+    background: white; border: 1px solid rgba(0,0,0,0.1);
+    padding: 0.65rem 1.35rem; border-radius: 100px; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.3s; font-family: 'DM Sans', sans-serif;
+  }
+
+  .tab-btn.active, .tab-btn:hover { background: var(--deep); color: var(--cream); border-color: var(--deep); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .form-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; }
+
+  .form-card {
+    background: white; border-radius: 14px; padding: 1.85rem;
+    border: 1px solid rgba(0,0,0,0.06); transition: all 0.3s;
+  }
+
+  .form-card:hover { box-shadow: 0 8px 25px rgba(0,0,0,0.08); transform: translateY(-3px); }
+  .form-card h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.65rem; margin-top: 0.85rem; }
+  .form-card p { font-size: 0.95rem; color: #111; line-height: 1.7; }
+  .form-card .form-icon { font-size: 1.9rem; }
+
+  /* ─── ACCORDION ─── */
+  .accordion { margin-top: 2.5rem; }
+  .acc-item { border-bottom: 1px solid rgba(0,0,0,0.07); overflow: hidden; }
+
+  .acc-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.35rem 0; cursor: pointer; font-weight: 500; font-size: 1.02rem;
+  }
+
+  .acc-arrow { color: var(--gold); font-size: 1.2rem; transition: transform 0.3s; }
+  .acc-item.open .acc-arrow { transform: rotate(180deg); }
+
+  .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .acc-item.open .acc-body { max-height: 500px; }
+
+  .acc-body-inner { padding: 0 0 1.75rem 0; font-size: 0.97rem; color: #111; line-height: 1.75; }
+
+  /* ─── CITA ─── */
+  .cita-section { background: var(--deep); padding: 4.5rem 2rem; text-align: center; }
+
+  .big-cita {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.6rem); font-style: italic;
+    color: var(--cream); max-width: 820px; margin: 0 auto 1.5rem;
+    line-height: 1.45;
+  }
+
+  .big-cita em { color: var(--gold); }
+
+  .cita-autor {
+    font-family: 'Space Mono', monospace; font-size: 0.75rem;
+    color: rgba(245,240,232,0.45); letter-spacing: 0.15em; text-transform: uppercase;
+  }
+
+  /* ─── HIGHLIGHT ─── */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(91,143,185,0.08));
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 18px; padding: 2.25rem; margin-top: 2.5rem;
+  }
+
+  .highlight-box p {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1.18rem; color: var(--deep); line-height: 1.65;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0c0c1a; color: rgba(245,240,232,0.45);
+    padding: 3.5rem 2rem; text-align: center;
+  }
+
+  .footer-cross { font-size: 2.2rem; color: var(--gold); margin-bottom: 1.1rem; }
+
+  footer p { font-size: 0.92rem; line-height: 1.8; max-width: 520px; margin: 0 auto; }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(25px); transition: all 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; gap: 2.5rem; }
+    .prayer-grid { grid-template-columns: 1fr; }
+    .prayer-card.featured { grid-column: span 1; }
+    .herr-big-card { grid-template-columns: 1fr; gap: 1rem; }
+    .desafios-nav { width: 100%; }
+  }
+
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+  }
+  /* ─── SECTION LINK BUTTONS ─── */
+  .section-link-btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    margin-top: 2.5rem;
+    padding: 1rem 2.2rem;
+    border-radius: 10px;
+    font-size: 1rem; font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .section-link-btn.danger-btn {
+    background: linear-gradient(135deg, var(--danger), var(--warn));
+    color: white;
+    box-shadow: 0 6px 20px rgba(192,57,43,0.25);
+  }
+  .section-link-btn.danger-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(192,57,43,0.35);
+  }
+
+  .section-link-btn.gold-btn {
+    background: linear-gradient(135deg, var(--gold), #ddb85e);
+    color: var(--deep);
+    box-shadow: 0 6px 20px rgba(201,168,76,0.3);
+  }
+  .section-link-btn.gold-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(201,168,76,0.4);
+  }
+
+  .section-link-btn.sage-btn {
+    background: linear-gradient(135deg, var(--sage), var(--sky));
+    color: white;
+    box-shadow: 0 6px 20px rgba(74,124,111,0.3);
+  }
+  .section-link-btn.sage-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(74,124,111,0.4);
+  }
+
+  .section-btn-row {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    margin-top: 2.5rem;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">✝ Consagrados · Era Digital</div>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#oportunidades">Oportunidades y Peligros</a></li>
+      <li><a href="#desafios">Desafíos</a></li>
+      <li><a href="#itinerario">Itinerario</a></li>
+      <li><a href="#oracion">Oración</a></li>
+      <li><a href="#propuestas">Propuestas</a></li>
+      <li><a href="#herramientas">Herramientas</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="inicio">
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-content">
+    <div>
+      <span class="hero-tag">🌐 Guía para jóvenes consagrados</span>
+      <h1>Habitar la Red<br>con <em>corazón</em><br>consagrado</h1>
+      <p>El mundo digital no es el enemigo ni el paraíso. Es el nuevo areópago donde Cristo espera ser anunciado. Aprende a habitarlo con sabiduría, libertad y misión.</p>
+      <div class="hero-ctas">
+        <a href="#itinerario" class="btn-primary">Comenzar el itinerario</a>
+        <a href="#herramientas" class="btn-ghost">Herramientas →</a>
+      </div>
+    </div>
+    <div>
+      <div class="verse-card">
+        <p>"Id por todo el mundo y proclamad el Evangelio a toda la creación."</p>
+        <span class="ref">MARCOS 16,15 · El nuevo areópago es digital</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat-item"><span class="stat-num">5.4B</span><span class="stat-label">usuarios en red</span></div>
+        <div class="stat-item"><span class="stat-num">6h</span><span class="stat-label">media diaria online</span></div>
+        <div class="stat-item"><span class="stat-num">∞</span><span class="stat-label">almas que encontrar</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="manifesto">
+  <div class="manifesto-inner">
+    <span class="manifesto-item">La red es una cultura, no solo una herramienta <span>✦</span></span>
+    <span class="manifesto-item">Habitar sin perder la identidad <span>✦</span></span>
+    <span class="manifesto-item">Conectados en Cristo <span>✦</span></span>
+    <span class="manifesto-item">Testigos, no propagandistas <span>✦</span></span>
+    <span class="manifesto-item">La belleza que enamora <span>✦</span></span>
+    <span class="manifesto-item">Soledad sonora como resistencia <span>✦</span></span>
+    <span class="manifesto-item">Quaerere Deum · Buscar a Dios <span>✦</span></span>
+    <span class="manifesto-item">La red es una cultura, no solo una herramienta <span>✦</span></span>
+    <span class="manifesto-item">Habitar sin perder la identidad <span>✦</span></span>
+    <span class="manifesto-item">Conectados en Cristo <span>✦</span></span>
+    <span class="manifesto-item">Testigos, no propagandistas <span>✦</span></span>
+    <span class="manifesto-item">La belleza que enamora <span>✦</span></span>
+    <span class="manifesto-item">Soledad sonora como resistencia <span>✦</span></span>
+    <span class="manifesto-item">Quaerere Deum · Buscar a Dios <span>✦</span></span>
+  </div>
+</div>
+
+<!-- ═══ OPORTUNIDADES ═══ -->
+<section class="oportunidades" id="oportunidades">
+  <div class="container">
+    <span class="section-label reveal">🌟 Lo positivo de la red</span>
+    <h2 class="section-title reveal">Las grandes <em style="font-style:italic;color:var(--sage)">oportunidades</em><br>del mundo digital</h2>
+    <p class="section-sub reveal">Internet no es neutral: puede ser un espacio de gracia, donación y encuentro auténtico. Estas son las luces que el consagrado debe aprovechar.</p>
+    <div class="opport-grid">
+      <div class="opport-card reveal">
+        <div class="opport-icon">🌍</div>
+        <h3>La Aldea Global: todos son vecinos</h3>
+        <p>Siguiendo a McLuhan, la red convierte al mundo en un barrio. Puedes acompañar, consolar y evangelizar a personas en cualquier lugar del planeta sin moverte de tu comunidad.</p>
+        <span class="tag-positive">✓ Conectividad global</span>
+      </div>
+      <div class="opport-card reveal">
+        <div class="opport-icon">🎁</div>
+        <h3>La Cultura del Don: dar sin esperar</h3>
+        <p>Internet fomenta el intercambio gratuito del conocimiento (Wikipedia, software libre, foros). Esta lógica del don resuena profundamente con el carisma consagrado: dar sin pedir retribución material.</p>
+        <span class="tag-positive">✓ Lógica evangélica</span>
+      </div>
+      <div class="opport-card reveal">
+        <div class="opport-icon">🗣️</div>
+        <h3>Democratización de la Autoridad</h3>
+        <p>En la red, la importancia no viene del cargo sino de la credibilidad ganada con coherencia y testimonio. El consagrado que vive lo que anuncia tiene una voz única y auténtica.</p>
+        <span class="tag-positive">✓ Autoridad moral</span>
+      </div>
+      <div class="opport-card reveal">
+        <div class="opport-icon">✊</div>
+        <h3>Movilización Solidaria</h3>
+        <p>Las redes son foros de sensibilización ante injusticias y catástrofes. El consagrado puede ser un catalizador de solidaridad real, movilizando conciencias hacia la caridad concreta.</p>
+        <span class="tag-positive">✓ Nueva ciudadanía</span>
+      </div>
+      <div class="opport-card reveal">
+        <div class="opport-icon">📚</div>
+        <h3>Acceso Universal al Conocimiento</h3>
+        <p>La formación permanente, la teología, la espiritualidad y la Biblia están al alcance de la mano. Nunca fue tan fácil para un joven religioso seguir creciendo en el conocimiento de Dios y del mundo.</p>
+        <span class="tag-positive">✓ Formación continua</span>
+      </div>
+      <div class="opport-card reveal">
+        <div class="opport-icon">⛪</div>
+        <h3>La Parroquia Digital</h3>
+        <p>Los fieles buscan un "espacio humano" más que geográfico. La presencia digital del consagrado puede ser un lugar de encuentro, escucha, oración y acompañamiento espiritual auténtico.</p>
+        <span class="tag-positive">✓ Nuevo espacio pastoral</span>
+      </div>
+    </div>
+    <div class="highlight-box reveal">
+      <p>"No se trata de defendernos de las tecnologías, sino de aprender a usarlas responsablemente como factor de humanización." — Martín Carbajo Núñez OFM</p>
+    </div>
+    <div class="section-btn-row reveal">
+      <a href="#peligros" class="section-link-btn danger-btn">⚠️ Los peligros que debes conocer y vencer →</a>
+    </div>
+  </div>
+</section>
+
+<div class="cita-section">
+  <p class="big-cita">"Lo digital debe conducir a lo <em>sacramental</em>. La pantalla que abre una puerta al encuentro real con Cristo y con los hermanos."</p>
+  <p class="cita-autor">— Principio de evangelización digital</p>
+</div>
+
+<!-- ═══ PELIGROS ═══ -->
+<section class="peligros" id="peligros">
+  <div class="container">
+    <span class="section-label reveal">⚠️ Peligros reales</span>
+    <h2 class="section-title reveal">Los <em style="color:var(--danger);font-style:italic">peligros</em> que debes<br>conocer y vencer</h2>
+    <p class="section-sub reveal">Conocer las trampas del sistema digital es el primer paso para no caer en ellas. El consagrado necesita conciencia crítica, no ingenuidad.</p>
+    <div class="danger-grid">
+      <div class="danger-card reveal">
+        <div class="danger-icon">📊</div>
+        <h3>Mercantilización del Usuario</h3>
+        <p>En las plataformas digitales <strong>tú eres el producto</strong>. Los algoritmos inducen comportamientos para servir intereses comerciales. Todo está en venta: salud, amistad, juventud y amor. Las plataformas son multinacionales que buscan beneficio, no la verdad.</p>
+        <span class="tag-danger">⚠ Discernir siempre</span>
+      </div>
+      <div class="danger-card reveal">
+        <div class="danger-icon">🪞</div>
+        <h3>Extimidad y Narcisismo</h3>
+        <p>Bauman define la "extimidad" como proyectar la intimidad en muros públicos. Riesgo del "Síndrome de Hugh Grant": adultos actuando como adolescentes irresponsables, obsesionados con su propio reflejo digital, perdiendo el contacto con su realidad creatural.</p>
+        <span class="tag-danger">⚠ Custodiar el corazón</span>
+      </div>
+      <div class="danger-card reveal">
+        <div class="danger-icon">🏃</div>
+        <h3>Hiper-aceleración e Info-Obesidad</h3>
+        <p>La "atención parcial continua" (Linda Stone) y el multitasking llevan a la confusión. Vivimos en la "bulimia de la comunicación": se consumen emociones choque, pero se pierde la capacidad de sentir de verdad y de reflexionar con profundidad.</p>
+        <span class="tag-danger">⚠ Cultivar el silencio</span>
+      </div>
+      <div class="danger-card reveal">
+        <div class="danger-icon">🌫️</div>
+        <h3>Los No-Lugares y la Soledad Digital</h3>
+        <p>Estamos físicamente presentes pero espiritualmente ausentes. El número de amigos íntimos ha descendido drásticamente (Brashears). Se confunde la popularidad con la amistad, y los "me gusta" con el amor verdadero.</p>
+        <span class="tag-danger">⚠ Relaciones profundas</span>
+      </div>
+      <div class="danger-card reveal">
+        <div class="danger-icon">🧩</div>
+        <h3>Fragmentación de la Identidad</h3>
+        <p>La comunicación digital genera identidades fragmentadas: un mosaico de experiencias sin secuencia. El peligro es perder la capacidad de narrar la propia vida como una historia coherente y unificada de salvación.</p>
+        <span class="tag-danger">⚠ Narración vital</span>
+      </div>
+      <div class="danger-card reveal">
+        <div class="danger-icon">🧠</div>
+        <h3>Pérdida de Interioridad</h3>
+        <p>El sistema digital empuja hacia la superficialidad y el culto a la personalidad. La lectura rápida en forma de "F", el contagio emocional masivo sin procesamiento interno (Lacroix: "Excitado pero insensible").</p>
+        <span class="tag-danger">⚠ Profundidad interior</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ═══ DESAFÍOS ═══ -->
+<section class="desafios" id="desafios">
+  <div class="container">
+    <span class="section-label reveal">🔥 Retos reales</span>
+    <h2 class="section-title reveal">Los <em style="color:#ff8a80;font-style:italic">desafíos</em> del<br>consagrado digital</h2>
+    <p class="section-sub reveal">No basta con conocer los peligros: hay que mirarlos de frente, comprenderlos en profundidad y encontrar respuestas evangélicas concretas para cada uno.</p>
+
+    <!-- IDENTIDAD -->
+    <div class="desaf-block" id="desaf-identidad">
+      <div class="desaf-hero">
+        <h3>🪞 Identidad y Narcisismo Digital</h3>
+        <p>El mayor desafío para el consagrado en la red es mantener la coherencia de identidad: ser la misma persona ante Dios, en la comunidad y en las pantallas. La extimidad —proyectar la intimidad como espectáculo público— amenaza la vida interior y la autenticidad de la vocación consagrada.</p>
+      </div>
+      <div class="desaf-grid">
+        <div class="desaf-card reveal">
+          <span class="desaf-card-num">Desafío 01</span>
+          <h4>El avatar y el yo real</h4>
+          <p>El sujeto se convierte en su propio "avatar", construyendo una versión idealizada de sí mismo para las redes. El peligro es llegar a confundirse con la imagen que proyecta, perdiendo el contacto con la propia realidad creatural y la necesidad de la gracia.</p>
+          <div class="desaf-respuesta">
+            <strong>Respuesta consagrada</strong>
+            <p>El consagrado conoce su nombre escrito en el corazón de Dios. No necesita construir una imagen digital para existir. La identidad vocacional es la roca sobre la que edificar cualquier presencia online.</p>
+          </div>
+        </div>
+        <div class="desaf-card reveal">
+          <span class="desaf-card-num">Desafío 02</span>
+          <h4>La like-dependencia</h4>
+          <p>Cada "me gusta" activa un pequeño circuito de dopamina en el cerebro. El sistema está diseñado para crear dependencia de la validación externa. Para el consagrado, cuya identidad descansa en la aprobación de Dios, esto es una trampa especialmente peligrosa.</p>
+          <div class="desaf-respuesta">
+            <strong>Respuesta consagrada</strong>
+            <p>Practicar el "Marshmallow Test" digital: publicar y no mirar las reacciones inmediatas. La gratuidad evangélica incluye publicar sin saber si gustará. Dios ve en lo secreto.</p>
+          </div>
+        </div>
+        <div class="desaf-card reveal">
+          <span class="desaf-card-num">Desafío 03</span>
+          <h4>Identidad fragmentada</h4>
+          <p>La comunicación digital genera un mosaico de experiencias sin hilo conductor. Instagram, TikTok, Twitter, WhatsApp: en cada red uno muestra un fragmento de sí mismo. El resultado es una identidad dispersa, difícil de integrar en una historia coherente.</p>
+          <div class="desaf-respuesta">
+            <strong>Respuesta consagrada</strong>
+            <p>La vocación consagrada es la "historia de salvación" que integra todos los fragmentos. Recuperar la capacidad narrativa: contar la propia vida como un relato coherente donde Dios es el autor principal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SILENCIO -->
+    <div class="desaf-divider reveal"></div>
+    <div class="desaf-block" id="desaf-silencio">
+      <div class="desaf-hero">
+        <h3>🔇 Silencio y vida interior en el mundo del ruido</h3>
+        <p>El desafío más profundo: la vida digital está diseñada para que no haya silencio. La notificación permanente, el scroll infinito, el contenido sin fin crean un estado de distracción constante que hace casi imposible la oración contemplativa y el recogimiento interior que la vida consagrada exige.</p>
+      </div>
+      <div class="desaf-grid">
+        <div class="desaf-card reveal">
+          <span class="desaf-card-num">Desafío 01</span>
+          <h4>La clausura digital</h4>
+          <p>Los muros físicos del monasterio o de la comunidad ya no garantizan la soledad interior. El móvil trae el mundo al dormitorio. La clausura del siglo XXI no es solo geográfica: es digital. Proteger la intimidad con Dios exige disciplina activa.</p>
+          <div class="desaf-respuesta">
+            <strong>Respuesta consagrada</strong>
+            <p>El "ayuno digital" como práctica espiritual regular. Tiempos sagrados: antes de la oración de la mañana, durante la Liturgia de las Horas, por la noche antes de dormir. El móvil apagado puede ser un acto de amor a Dios.</p>
+          </div>
+        </div>
+        <div class="desaf-card reveal">
+          <span class="desaf-card-num">Desafío 02</span>
+          <h4>La superficialidad cognitiva</h4>
+          <p>La lectura en forma de "F" —rápida y selectiva, sin profundidad— está reemplazando la lectura contemplativa. El contagio emocional masivo sin procesamiento interno (Lacroix: "Excitado pero insensible") erosiona la capacidad de pensar y orar con profundidad.</p>
+          <div class="desaf-respuesta">
+            <strong>Respuesta consagrada</strong>
+            <p>Recuperar la lectura lenta como práctica espiritual. La lectio divina es la antítesis perfecta del scroll: un texto, mucho tiempo, mucho silencio. Reaprender a leer sin subrayar con el dedo la pantalla.</p>
+          </div>
+        </div>
+        <div class="desaf-card reveal">
+          <span class="desaf-card-num">Desafío 03</span>
+          <h4>La "soledad sonora" de San Juan de la Cruz</h4>
+          <p>El silencio no es ausencia de sonido: es presencia plena. En la tradición mística, el silencio es el lenguaje de Dios. ¿Cómo cultivar la "soledad sonora" en un mundo de notificaciones permanentes?</p>
+          <div class="desaf-respuesta">
+            <strong>Respuesta consagrada</strong>
+            <p>Crear rituales de transición: apagar el dispositivo con una oración. Proteger los momentos de silencio como se protege un tesoro. El silencio digital no es pérdida: es ganancia de la Presencia.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIBERTAD -->
+    <div class="desaf-divider reveal"></div>
+    <div class="desaf-block" id="desaf-libertad">
+      <div class="desaf-hero">
+        <h3>⛓️ Libertad interior frente a la adicción digital</h3>
+        <p>La adicción digital es un desafío real, reconocido por la psicología y por la teología. Para el consagrado, cuya vocación es una entrega libre y amorosa a Dios, perder la libertad interior ante las pantallas es una amenaza directa a la coherencia de vida. La libertad se trabaja y se entrena.</p>
+      </div>
+      <div class="desaf-grid">
+        <div class="desaf-card reveal">
+          <span class="desaf-card-num">Desafío 01</span>
+          <h4>El enganche del scroll infinito</h4>
+          <p>Las plataformas están diseñadas por equipos de ingenieros cuyo trabajo es que no puedas dejar de mirar la pantalla. El scroll infinito, el autoplay, las notificaciones: todo está calibrado para maximizar el tiempo de uso. No es un fallo tuyo: es un diseño deliberado.</p>
+          <div class="desaf-respuesta">
+            <strong>Respuesta consagrada</strong>
+            <p>Usar herramientas de control: temporizadores de apps, modo en blanco y negro, notificaciones desactivadas. La técnica al servicio de la libertad. Y el discernimiento: preguntarte cada 10 minutos "¿sigo aquí por elección o por inercia?"</p>
+          </div>
+        </div>
+        <div class="desaf-card reveal">
+          <span class="desaf-card-num">Desafío 02</span>
+          <h4>La trampa del eterno presente</h4>
+          <p>Tenemos infinitas opciones pero carecemos de criterios para elegir. Podemos hacer todo, pero no sabemos qué hacer. La red ofrece una estimulación constante que evita tener que confrontarse con el propio vacío, con las preguntas profundas de la vocación.</p>
+          <div class="desaf-respuesta">
+            <strong>Respuesta consagrada</strong>
+            <p>El consagrado tiene un horizonte: Dios. Eso le da criterios para elegir. La vocación es la mejor "cura" contra el eterno presente digital: proporciona pasado (historia de elección), presente (misión) y futuro (esperanza).</p>
+          </div>
+        </div>
+        <div class="desaf-card reveal">
+          <span class="desaf-card-num">Desafío 03</span>
+          <h4>Relaciones "light" y soledad real</h4>
+          <p>Muchos contactos, pocas relaciones. Coleccionamos seguidores en lugar de cultivar amigos. La paradoja digital: nunca hemos estado tan "conectados" y nunca hemos sido tan solos. Para el consagrado, llamado a relaciones auténticas, esta es una tensión muy real.</p>
+          <div class="desaf-respuesta">
+            <strong>Respuesta consagrada</strong>
+            <p>Priorizar siempre el encuentro personal sobre el digital. Invertir tiempo en la comunidad de carne y hueso. Acompañar a alguien en persona es irreemplazable. La "mística de vivir juntos" es el antídoto a la soledad digital.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMUNIDAD -->
+    <div class="desaf-divider reveal"></div>
+    <div class="desaf-block" id="desaf-comunidad">
+      <div class="desaf-hero">
+        <h3>🏡 Comunidad y pantallas: convivir en la era digital</h3>
+        <p>La vida comunitaria es el corazón de la vocación consagrada. Pero las pantallas amenazan este núcleo: la presencia ausente, la comunicación virtualizada, el individuo que vive conectado al mundo pero desconectado de los hermanos que come a su lado. Gestionar esto en comunidad exige discernimiento colectivo.</p>
+      </div>
+      <div class="desaf-grid">
+        <div class="desaf-card reveal">
+          <span class="desaf-card-num">Desafío 01</span>
+          <h4>Presencia ausente en la comunidad</h4>
+          <p>Estar físicamente en el mismo espacio pero ausente porque cada uno está en su pantalla. La cena comunitaria donde cada uno mira su móvil. La reunión de comunidad donde se miran las notificaciones. La tecnología que disuelve la comunidad real.</p>
+          <div class="desaf-respuesta">
+            <strong>Respuesta comunitaria</strong>
+            <p>Acordar colectivamente los tiempos y espacios libres de dispositivos: comidas, oración, recreo, reuniones. No como norma impuesta sino como opción libre por el amor a los hermanos y a la vida comunitaria.</p>
+          </div>
+        </div>
+        <div class="desaf-card reveal">
+          <span class="desaf-card-num">Desafío 02</span>
+          <h4>Gestión diferente del uso</h4>
+          <p>En una comunidad con personas de distintas generaciones y distintas relaciones con la tecnología, los conflictos por el uso de dispositivos son frecuentes. Lo que para uno es normal, para otro es abuso. Encontrar un código común es un desafío real.</p>
+          <div class="desaf-respuesta">
+            <strong>Respuesta comunitaria</strong>
+            <p>Crear un "pacto digital de comunidad" consensuado: normas claras y revisables sobre uso de dispositivos en tiempos y espacios comunes. Revisarlo periódicamente en capítulo. Lo que se acuerda juntos, se cumple con más libertad.</p>
+          </div>
+        </div>
+        <div class="desaf-card reveal">
+          <span class="desaf-card-num">Desafío 03</span>
+          <h4>La comunicación intra-comunitaria digital</h4>
+          <p>WhatsApp o Telegram para comunicarse dentro de la comunidad: útil o destructivo? El mensaje a deshoras, la notificación en mitad de la oración, el malentendido por un texto escrito sin tono ni gesto.</p>
+          <div class="desaf-respuesta">
+            <strong>Respuesta comunitaria</strong>
+            <p>Establecer protocolos claros: mensajes urgentes por llamada, no por WhatsApp en silencio. Horarios de respuesta. Y la regla de oro: si algo es delicado o importante, se habla en persona, no por mensaje.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISIÓN -->
+    <div class="desaf-divider reveal"></div>
+    <div class="desaf-block" id="desaf-mision">
+      <div class="desaf-hero">
+        <h3>🌍 Misión sin diluirse: evangelizar sin perder la identidad</h3>
+        <p>El mayor riesgo de la presencia misionera en la red es adaptarse tanto al medio que se pierde el mensaje. El consagrado que entra en la red para evangelizar puede acabar siendo absorbido por la lógica del sistema: entretenimiento, visibilidad, reactividad. Evangelizar en la red exige una identidad sólida y criterios muy claros.</p>
+      </div>
+      <div class="desaf-grid">
+        <div class="desaf-card reveal">
+          <span class="desaf-card-num">Desafío 01</span>
+          <h4>Ser testigo y no propagandista</h4>
+          <p>La diferencia entre evangelizar y hacer propaganda es la misma que entre dar testimonio y vender un producto. La propaganda es impersonal, institucional y unidireccional. El testimonio es personal, vulnerable e interactivo. En la red, la tentación de la propaganda es constante.</p>
+          <div class="desaf-respuesta">
+            <strong>Respuesta misionera</strong>
+            <p>Comunicar siempre en primera persona: "lo que yo he visto y oído" (1 Jn 1,1). No "la Iglesia dice que" sino "yo he experimentado que Dios...". La autenticidad personal es la mejor apologética en la era digital.</p>
+          </div>
+        </div>
+        <div class="desaf-card reveal">
+          <span class="desaf-card-num">Desafío 02</span>
+          <h4>El espejismo de las métricas</h4>
+          <p>¿El éxito evangelizador se mide en seguidores, likes o reproducciones? La lógica de las métricas puede desviar completamente la misión: empezar a producir contenido que genera interacción en lugar de contenido que transforma corazones.</p>
+          <div class="desaf-respuesta">
+            <strong>Respuesta misionera</strong>
+            <p>Las métricas evangélicas son distintas: ¿ha habido un encuentro real? ¿alguien ha sido acompañado? ¿un corazón se ha abierto a Dios? Un solo mensaje privado de alguien que volvió a rezar vale más que mil likes.</p>
+          </div>
+        </div>
+        <div class="desaf-card reveal">
+          <span class="desaf-card-num">Desafío 03</span>
+          <h4>Lo digital que conduce a lo sacramental</h4>
+          <p>El peligro de una evangelización que se queda solo en la pantalla: que el encuentro digital no lleve nunca al encuentro real, a los sacramentos, a la comunidad de carne y hueso. La fe no se transmite solo por internet.</p>
+          <div class="desaf-respuesta">
+            <strong>Respuesta misionera</strong>
+            <p>Toda presencia digital debe apuntar más allá de sí misma: a la Eucaristía, a la confesión, a la comunidad local, al encuentro personal. "Lo digital debe conducir a lo sacramental" es el principio que orienta toda la misión online.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ═══ ITINERARIO ═══ -->
+<section class="itinerario" id="itinerario">
+  <div class="container">
+    <span class="section-label reveal">📍 Camino formativo</span>
+    <h2 class="section-title reveal">Itinerario de<br><em style="color:var(--gold);font-style:italic">crecimiento digital</em></h2>
+    <p class="section-sub reveal">Un proceso de cuatro etapas para pasar de usuario inconsciente a presencia evangélica significativa en el mundo digital.</p>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot">👁️</div>
+        <div class="timeline-body">
+          <span class="timeline-step">Etapa 01 · Conciencia</span>
+          <h3>Conocerme en la Red</h3>
+          <p>El primer paso es la autopercepción honesta: ¿cómo uso la red? ¿Qué busco cuando me conecto? ¿Cuántas horas? ¿Para qué? El discernimiento personal es el fundamento de todo lo que sigue.</p>
+          <div class="timeline-pills">
+            <span class="pill">Diario digital</span>
+            <span class="pill">Examen de conciencia tecnológico</span>
+            <span class="pill">Revisión de motivaciones</span>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot">🌱</div>
+        <div class="timeline-body">
+          <span class="timeline-step">Etapa 02 · Libertad</span>
+          <h3>Superar la Like-Dependencia</h3>
+          <p>La libertad interior es el corazón del carisma consagrado. El "Marshmallow Test" digital: ser capaz de posponer la gratificación inmediata, de publicar sin necesitar validación, de existir sin que nadie lo vea ni lo aplauда.</p>
+          <div class="timeline-pills">
+            <span class="pill">Ayuno digital semanal</span>
+            <span class="pill">Zonas libres de móvil</span>
+            <span class="pill">Tiempos sagrados</span>
+            <span class="pill">Autonomía interior</span>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot">🏠</div>
+        <div class="timeline-body">
+          <span class="timeline-step">Etapa 03 · Comunidad</span>
+          <h3>Discernir en Comunidad</h3>
+          <p>El uso de la red no es un asunto solo individual. La comunidad establece reglas claras y acordadas (no impuestas): horarios, salas comunes, zonas libres de dispositivos. Ni rechazo total ni aceptación acrítica.</p>
+          <div class="timeline-pills">
+            <span class="pill">Normas comunitarias</span>
+            <span class="pill">Diálogo sobre el uso</span>
+            <span class="pill">Responsabilidad fraterna</span>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot">✨</div>
+        <div class="timeline-body">
+          <span class="timeline-step">Etapa 04 · Misión</span>
+          <h3>Presencia Evangélica en la Red</h3>
+          <p>La etapa culminante: entrar en la red con identidad propia, no como consumidor sino como testigo. Habitar el areópago digital con la lógica de la gratuidad, la fraternidad y la belleza que enamora y abre al encuentro con Dios.</p>
+          <div class="timeline-pills">
+            <span class="pill">Testimonio personal</span>
+            <span class="pill">Semina Verbi</span>
+            <span class="pill">Encuentro real</span>
+            <span class="pill">Lo digital → lo sacramental</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-btn-row reveal">
+      <a href="#claves" class="section-link-btn gold-btn">🔑 Las claves del consagrado en la era digital →</a>
+    </div>
+  </div>
+</section>
+<!-- ═══ CLAVES ═══ -->
+<section class="claves" id="claves">
+  <div class="container">
+    <span class="section-label reveal">🔑 Principios fundamentales</span>
+    <h2 class="section-title reveal">Las <em style="font-style:italic;color:var(--gold)">claves</em> del consagrado<br>en la era digital</h2>
+    <p class="section-sub reveal">Diez principios irrenunciables que deben guiar la presencia de un joven religioso en el mundo digital.</p>
+    <div class="claves-grid">
+      <div class="clave-item reveal"><span class="clave-emoji">🎯</span><h4>Identidad antes que estrategia</h4><p>Nunca pierdas quién eres para ganar seguidores. La coherencia identitaria es tu mayor riqueza.</p></div>
+      <div class="clave-item reveal"><span class="clave-emoji">👁️</span><h4>Testigo, no influencer</h4><p>Anuncias a alguien que conoces, no un producto que vendes. La diferencia se nota y se siente.</p></div>
+      <div class="clave-item reveal"><span class="clave-emoji">🤲</span><h4>Lógica del don</h4><p>Da contenido de valor sin esperar nada a cambio. La gratuidad es la firma del Evangelio.</p></div>
+      <div class="clave-item reveal"><span class="clave-emoji">🌿</span><h4>Sembrar, no cosechar</h4><p>Siembra semillas de verdad y belleza. El fruto lo da Dios, no el algoritmo.</p></div>
+      <div class="clave-item reveal"><span class="clave-emoji">🤫</span><h4>Guardar el secreto</h4><p>No todo tiene que ser publicado. Protege tu intimidad y la de quienes acompañas.</p></div>
+      <div class="clave-item reveal"><span class="clave-emoji">🔗</span><h4>Lo digital → lo real</h4><p>Toda presencia digital debe conducir al encuentro sacramental y personal con Cristo.</p></div>
+      <div class="clave-item reveal"><span class="clave-emoji">🎨</span><h4>La belleza que enamora</h4><p>"La belleza salvará al mundo" (Dostoievski). Sé artífice de belleza que saque al hombre de sí mismo.</p></div>
+      <div class="clave-item reveal"><span class="clave-emoji">📖</span><h4>Narración vital</h4><p>Tu historia de salvación, contada con coherencia, es la mejor evangelización posible en la red.</p></div>
+      <div class="clave-item reveal"><span class="clave-emoji">🏘️</span><h4>Comunidad primero</h4><p>La tecnología no puede reemplazar un abrazo. La "mística de vivir juntos" es irreemplazable.</p></div>
+      <div class="clave-item reveal"><span class="clave-emoji">🧭</span><h4>Horizonte vocacional</h4><p>La pregunta que orienta todo: ¿esto que hago en la red me acerca o me aleja de Dios?</p></div>
+    </div>
+  </div>
+</section>
+<!-- ═══ ORACION ═══ -->
+<section class="oracion" id="oracion">
+  <div class="container">
+    <span class="section-label reveal">🙏 Vida interior</span>
+    <h2 class="section-title reveal">Orar en la<br><em style="font-style:italic;color:var(--sky)">era digital</em></h2>
+    <p class="section-sub reveal">La oración en el mundo digital requiere nuevas estrategias para proteger la intimidad con Dios y cultivar la interioridad frente al ruido constante.</p>
+    <div class="prayer-grid">
+      <div class="prayer-card featured reveal">
+        <div class="prayer-number">01</div>
+        <h3>La "Soledad Sonora" como resistencia espiritual</h3>
+        <p style="font-size:1rem;color:rgba(245,240,232,0.72);line-height:1.75;margin-bottom:1.35rem;">San Juan de la Cruz hablaba de "soledad sonora": un silencio que no es vacío sino escucha. En la era digital, este silencio se convierte en acto de resistencia cultural y espiritual.</p>
+        <ul class="prayer-steps">
+          <li>Establece una "clausura digital" diaria: tiempos sagrados sin pantallas para estar solo con Dios</li>
+          <li>El ayuno tecnológico no es castigo: es recuperar la capacidad de escuchar al Espíritu</li>
+          <li>Los muros físicos ya no garantizan la soledad. Necesitas muros digitales conscientes y elegidos</li>
+          <li>Antes de conectarte, un momento de presencia: ¿Dónde estoy? ¿Para qué entro ahora?</li>
+        </ul>
+      </div>
+      <div class="prayer-card reveal">
+        <div class="prayer-number">02</div>
+        <h3>Lectio Divina adaptada</h3>
+        <ul class="prayer-steps">
+          <li>Antes de leer noticias: leer un texto del Evangelio</li>
+          <li>Lectio lenta: leer UN texto, no diez titulares</li>
+          <li>Guardar silencio después de cada lectura: rumiar, no scrollear</li>
+          <li>Compartir lo que has orado, no solo lo que has visto</li>
+        </ul>
+      </div>
+      <div class="prayer-card reveal">
+        <div class="prayer-number">03</div>
+        <h3>Examen de Conciencia Digital</h3>
+        <ul class="prayer-steps">
+          <li>¿He usado la red para dar o para recibir validación?</li>
+          <li>¿Alguna publicación mía ha llevado a alguien hacia Dios?</li>
+          <li>¿He dedicado más tiempo a la red que a la oración hoy?</li>
+          <li>¿He cuidado mi intimidad y la de los demás en lo que he compartido?</li>
+        </ul>
+      </div>
+      <div class="prayer-card reveal">
+        <div class="prayer-number">04</div>
+        <h3>Oración por el mundo digital</h3>
+        <ul class="prayer-steps">
+          <li>Intercede por las personas que más tiempo pasan en red</li>
+          <li>Pide por los jóvenes atrapados en las pantallas</li>
+          <li>Ora por quienes crean contenido: influencers, periodistas</li>
+          <li>Pide sabiduría para quienes diseñan las plataformas digitales</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ═══ PROPUESTAS ═══ -->
+<section class="propuestas" id="propuestas">
+  <div class="container">
+    <span class="section-label reveal">📋 Plan de acción</span>
+    <h2 class="section-title reveal">Propuestas<br><em style="font-style:italic;color:var(--sage)">concretas y prácticas</em></h2>
+    <p class="section-sub reveal">De la teoría a la práctica. Estas propuestas están pensadas para jóvenes religiosos que quieren habitar la red con sabiduría, libertad y misión.</p>
+    <div class="prop-grid">
+      <div class="prop-card verde reveal">
+        <p class="prop-week">🟢 Cada día</p>
+        <h3>Hábitos de vida digital</h3>
+        <ul class="prop-list">
+          <li>Comenzar el día con oración, no con el móvil</li>
+          <li>15 minutos de "clausura digital" antes de la oración nocturna</li>
+          <li>Examen de conciencia digital: ¿cómo he usado la red hoy?</li>
+          <li>Antes de publicar: ¿esto construye o destruye?</li>
+          <li>Proteger el silencio en las comidas y momentos comunitarios</li>
+        </ul>
+      </div>
+      <div class="prop-card azul reveal">
+        <p class="prop-week">🔵 Cada semana</p>
+        <h3>Formación y misión</h3>
+        <ul class="prop-list">
+          <li>Un "ayuno digital" de varias horas (ej. viernes tarde)</li>
+          <li>Crear un contenido que anuncie el Evangelio con belleza</li>
+          <li>Leer un artículo o escuchar un podcast de formación espiritual</li>
+          <li>Compartir en comunidad el uso que haces de la red</li>
+          <li>Encontrar en persona a alguien que acompañas digitalmente</li>
+        </ul>
+      </div>
+      <div class="prop-card dorado reveal">
+        <p class="prop-week">🟡 Cada mes</p>
+        <h3>Revisión y profundidad</h3>
+        <ul class="prop-list">
+          <li>Revisar el tiempo de pantalla: ¿está al servicio de la misión?</li>
+          <li>Reflexión comunitaria sobre el uso de los dispositivos digitales</li>
+          <li>Actualizar normas de uso acordadas con la comunidad</li>
+          <li>Revisar el contenido que publicas: ¿apunta hacia Cristo?</li>
+          <li>Una jornada sin internet: recuperar la perspectiva y el horizonte</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section-btn-row reveal">
+      <a href="#mision" class="section-link-btn sage-btn">🚀 Tu misión en el areópago digital →</a>
+    </div>
+  </div>
+</section>
+<!-- ═══ MISION ═══ -->
+<section class="mision" id="mision">
+  <div class="container">
+    <span class="section-label reveal">🚀 Evangelización digital</span>
+    <h2 class="section-title reveal">Tu misión en<br>el areópago digital</h2>
+    <p class="section-sub reveal">El mundo digital es el nuevo areópago de San Pablo. Millones de personas buscan sentido, verdad y afecto. El consagrado está llamado a estar presente con identidad y misión.</p>
+    <div class="mision-grid">
+      <div class="mision-card reveal"><span class="mision-icon">✝️</span><h3>La Lógica de la Encarnación</h3><p>Dios eligió la presencia física. Jesús no dejó escritos: dejó testigos. La evangelización es diálogo interactivo, no simple difusión de contenido institucional y frío.</p></div>
+      <div class="mision-card reveal"><span class="mision-icon">🌱</span><h3>Semina Verbi</h3><p>Descubrir las semillas del Verbo ya presentes en la red: en el hambre de verdad, en la búsqueda de comunidad auténtica, en la indignación ante la injusticia. Y regarlas con paciencia.</p></div>
+      <div class="mision-card reveal"><span class="mision-icon">🔥</span><h3>Evangelizadores que contagian</h3><p>La gente exige evangelizadores que hablen de un Dios que conocen familiarmente. "Evangelizar es entrar en contacto". Tu experiencia viva es la mejor apologética posible.</p></div>
+      <div class="mision-card reveal"><span class="mision-icon">🤝</span><h3>Humanizar la cultura mediática</h3><p>Los consagrados no deben huir, sino insertarse para humanizar. Mostrar que en Cristo se encuentra la respuesta al deseo humano de relaciones auténticas y sentido profundo.</p></div>
+      <div class="mision-card reveal"><span class="mision-icon">🎁</span><h3>Gratuidad y fraternidad</h3><p>Habitar el espacio digital no como consumidores, sino con la lógica de la gratuidad y la fraternidad. Esto solo puede hacerlo quien ha experimentado la lógica del Evangelio en profundidad.</p></div>
+      <div class="mision-card reveal"><span class="mision-icon">💎</span><h3>Guardianes de la belleza</h3><p>Frente a la reducción de todo a mercancía, ser descubridores de una belleza que despierta el corazón: una belleza que no se consume sino que abre al encuentro con Dios y con los demás.</p></div>
+    </div>
+  </div>
+</section>
+<!-- ═══ HERRAMIENTAS ═══ -->
+<section class="herramientas" id="herramientas">
+  <div class="container">
+    <span class="section-label reveal">🛠️ Guía práctica</span>
+    <h2 class="section-title reveal">Herramientas para<br><em style="color:var(--gold);font-style:italic">habitar la red</em></h2>
+    <p class="section-sub reveal">Cada herramienta digital puede ser un instrumento de misión o de distracción. Aquí encontrarás criterios y propuestas para usar cada una con sentido evangélico.</p>
+
+    <!-- HABITAR -->
+    <div class="herr-block" id="herr-habitar">
+      <div class="herr-big-card">
+        <div>
+          <span class="herr-big-icon">🏠</span>
+        </div>
+        <div>
+          <h3>Habitar la Red con identidad consagrada</h3>
+          <p>Habitar no es simplemente estar. Es establecer la propia morada, crear un hogar con sentido. El consagrado que entra en la red sin saber quién es y para qué entra, se convierte fácilmente en un consumidor más. Habitar con identidad significa llevar contigo la lógica del Evangelio: gratuidad, belleza, verdad y encuentro.</p>
+        </div>
+      </div>
+      <div class="herr-grid">
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">🧭</span>
+          <h3>Antes de conectarte</h3>
+          <p>Define tu propósito antes de abrir el dispositivo. La conciencia de para qué entras cambia completamente la calidad de la presencia digital.</p>
+          <ul class="herr-tips">
+            <li>¿Qué busco ahora mismo en la red?</li>
+            <li>¿Cuánto tiempo necesito para esto?</li>
+            <li>¿Estoy en el estado interior adecuado?</li>
+            <li>Un momento de oración antes de conectarte</li>
+          </ul>
+          <span class="herr-tag">Principio de intencionalidad</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">✨</span>
+          <h3>Presencia con calidad</h3>
+          <p>Mejor menos presencia, pero con mayor calidad. Una publicación que transmite verdad y belleza vale más que cien posts vacíos generados por la ansiedad de la visibilidad.</p>
+          <ul class="herr-tips">
+            <li>Publica solo lo que construye</li>
+            <li>La autenticidad es más potente que la frecuencia</li>
+            <li>Cuida el lenguaje: cada palabra es un mundo</li>
+            <li>Prioriza la escucha sobre la emisión</li>
+          </ul>
+          <span class="herr-tag">Calidad sobre cantidad</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">🛡️</span>
+          <h3>Fronteras saludables</h3>
+          <p>Proteger los tiempos sagrados, la intimidad y la relación comunitaria es un acto de libertad y de amor a la vocación.</p>
+          <ul class="herr-tips">
+            <li>Zonas y tiempos "free" de dispositivos</li>
+            <li>No llevar el móvil a la capilla ni al dormitorio</li>
+            <li>Horarios de conexión acordados en comunidad</li>
+            <li>El ayuno digital semanal como práctica espiritual</li>
+          </ul>
+          <span class="herr-tag">Disciplina ascética</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">🤝</span>
+          <h3>Criterios de comunidad</h3>
+          <p>El uso de la red no es solo un asunto personal. La comunidad tiene mucho que decir: discernir juntos, acordar normas y apoyarse mutuamente.</p>
+          <ul class="herr-tips">
+            <li>Normas claras y acordadas (no impuestas)</li>
+            <li>Revisión periódica del uso en comunidad</li>
+            <li>Compartir lo que aporta la red, también lo que daña</li>
+            <li>Responsabilidad fraterna ante el uso problemático</li>
+          </ul>
+          <span class="herr-tag">Discernimiento comunitario</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IA -->
+    <div class="herr-divider reveal"></div>
+    <div class="herr-block" id="herr-ia">
+      <div class="herr-big-card">
+        <div>
+          <span class="herr-big-icon">🤖</span>
+        </div>
+        <div>
+          <h3>La Inteligencia Artificial al servicio de la misión</h3>
+          <p>La IA es la mayor transformación tecnológica de nuestra época. Para el consagrado supone tanto una oportunidad extraordinaria para la misión y la formación, como un desafío serio: no delegar en la máquina lo que solo puede hacer el ser humano encarnado. La IA puede ayudarte a comunicar mejor, pero nunca puede sustituir tu testimonio personal.</p>
+        </div>
+      </div>
+      <div class="herr-grid">
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">📝</span>
+          <h3>IA para la preparación de contenidos</h3>
+          <p>Los asistentes de IA pueden ayudarte a preparar homilías, catequesis, textos de oración, materiales formativos y contenidos de evangelización con mayor rapidez y calidad.</p>
+          <ul class="herr-tips">
+            <li>Usa la IA para hacer borradores, tú da el último toque personal</li>
+            <li>Pídele que simplifique o adapte textos a diferentes audiencias</li>
+            <li>Genera ideas para reflexiones o retiros</li>
+            <li>Traduce o adapta contenidos para misión internacional</li>
+          </ul>
+          <span class="herr-tag">Herramienta formativa</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">🎨</span>
+          <h3>IA para la creación visual</h3>
+          <p>Las herramientas de IA generativa permiten crear imágenes, diseños y materiales visuales de calidad para redes, catequesis y pastoral, sin necesidad de ser diseñador.</p>
+          <ul class="herr-tips">
+            <li>Genera imágenes para posts de oración o reflexión</li>
+            <li>Diseña carteles para eventos pastorales</li>
+            <li>Crea materiales visuales para catequesis</li>
+            <li>Atención: verifica siempre los resultados, la IA comete errores</li>
+          </ul>
+          <span class="herr-tag">Creatividad al servicio</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">⚠️</span>
+          <h3>Límites y discernimiento con la IA</h3>
+          <p>La IA tiene límites muy serios que el consagrado debe conocer: puede generar información falsa, no tiene experiencia espiritual, no puede acompañar personas.</p>
+          <ul class="herr-tips">
+            <li>Nunca delegar el acompañamiento espiritual a la IA</li>
+            <li>Verifica siempre los datos teológicos y pastorales</li>
+            <li>El testimonio personal es insustituible</li>
+            <li>La IA no reza: usa herramientas de IA, pero tú ora</li>
+          </ul>
+          <span class="herr-tag">Discernimiento crítico</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">📖</span>
+          <h3>IA para la formación personal</h3>
+          <p>Los modelos de lenguaje son interlocutores inteligentes para profundizar en teología, espiritualidad, filosofía y pastoral. Una herramienta extraordinaria para el estudio.</p>
+          <ul class="herr-tips">
+            <li>Plantea preguntas teológicas profundas y compara respuestas</li>
+            <li>Pide bibliografía sobre temas de espiritualidad</li>
+            <li>Explora distintas corrientes espirituales y carismas</li>
+            <li>Usa la IA para preparar la lectio divina o el examen</li>
+          </ul>
+          <span class="herr-tag">Estudio e investigación</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VÍDEO -->
+    <div class="herr-divider reveal"></div>
+    <div class="herr-block" id="herr-video">
+      <div class="herr-big-card">
+        <div>
+          <span class="herr-big-icon">🎬</span>
+        </div>
+        <div>
+          <h3>Canales de Vídeo: el testimonio en imágenes</h3>
+          <p>El vídeo es el formato rey de la era digital. YouTube, TikTok, Instagram Reels y los Shorts de YouTube llegan a millones de personas. Para el consagrado, el vídeo no es solo comunicación: es encarnación del testimonio. La imagen que muestra coherencia entre lo que se dice y lo que se vive tiene un poder evangelizador extraordinario.</p>
+        </div>
+      </div>
+      <div class="herr-grid">
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">▶️</span>
+          <h3>YouTube: profundidad y permanencia</h3>
+          <p>YouTube es ideal para contenidos de mayor duración y profundidad: catequesis, homilías, retiros virtuales, formación espiritual. El contenido permanece y puede ser encontrado por quienes buscan.</p>
+          <ul class="herr-tips">
+            <li>Vídeos de 8-15 min para catequesis y reflexión</li>
+            <li>Series temáticas: espiritualidad, vocación, vida consagrada</li>
+            <li>Retransmisiones en directo de actos litúrgicos</li>
+            <li>Cuida la calidad de imagen y audio: respeto al mensaje</li>
+          </ul>
+          <span class="herr-tag">Plataforma de profundidad</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">⚡</span>
+          <h3>TikTok e Instagram Reels</h3>
+          <p>Formatos cortos (15-90 segundos) con alto potencial de viralidad. Exigen síntesis, creatividad y autenticidad. Son el areópago donde están los más jóvenes.</p>
+          <ul class="herr-tips">
+            <li>Un pensamiento profundo en 60 segundos: el desafío de la síntesis</li>
+            <li>Muestra la vida real de la comunidad (con discreción)</li>
+            <li>Responde preguntas sobre fe y vida consagrada</li>
+            <li>El humor sano y la ternura son grandes evangelizadores</li>
+          </ul>
+          <span class="herr-tag">Jóvenes y cultura digital</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">🎥</span>
+          <h3>Claves para grabar bien</h3>
+          <p>No hace falta equipamiento profesional. Lo más importante es la autenticidad y el mensaje. Pero sí hay mínimos de calidad que muestran respeto al oyente.</p>
+          <ul class="herr-tips">
+            <li>Buena luz natural: la ventana es tu mejor estudio</li>
+            <li>Audio limpio: un micrófono básico cambia todo</li>
+            <li>Encuadre centrado y fondo ordenado y significativo</li>
+            <li>Habla con calma, mira a la cámara, sonríe</li>
+          </ul>
+          <span class="herr-tag">Calidad mínima necesaria</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">🙏</span>
+          <h3>Contenidos que evangelizan</h3>
+          <p>¿Qué tipo de vídeo llega al corazón? El que muestra vida real, no escaparate. El que hace preguntas, no solo da respuestas. El que señala a Cristo, no al creador.</p>
+          <ul class="herr-tips">
+            <li>Testimonio personal: lo que Dios hace en tu vida</li>
+            <li>Oraciones y meditaciones guiadas</li>
+            <li>Momentos del día a día en comunidad</li>
+            <li>Preguntas frecuentes sobre vocación y fe respondidas con autenticidad</li>
+          </ul>
+          <span class="herr-tag">Testimonio en imagen</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEB -->
+    <div class="herr-divider reveal"></div>
+    <div class="herr-block" id="herr-web">
+      <div class="herr-big-card">
+        <div>
+          <span class="herr-big-icon">🌐</span>
+        </div>
+        <div>
+          <h3>Páginas Web: tu casa en la red</h3>
+          <p>Una página web es la casa propia en internet: el lugar donde defines quién eres, qué ofreces y a quién sirves. Para una comunidad o un consagrado con misión pública, tener una presencia web cuidada es hoy tan necesario como tener un nombre en el directorio. Es la tarjeta de presentación permanente y el archivo de todo lo que produces.</p>
+        </div>
+      </div>
+      <div class="herr-grid">
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">🏛️</span>
+          <h3>Web institucional de comunidad</h3>
+          <p>Toda comunidad religiosa necesita una presencia web básica que comunique su identidad, carisma, historia y misión, y sea puerta de entrada para quienes buscan.</p>
+          <ul class="herr-tips">
+            <li>Quiénes somos: carisma, historia, misión</li>
+            <li>Cómo contactarnos y visitarnos</li>
+            <li>Agenda de actividades y actos litúrgicos</li>
+            <li>Sección de vocación: ¿te llama Dios?</li>
+          </ul>
+          <span class="herr-tag">Presencia institucional</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">✍️</span>
+          <h3>Blog y espacio de reflexión</h3>
+          <p>Un blog es el espacio ideal para profundidad: artículos de espiritualidad, reflexiones bíblicas, pensamiento sobre fe y cultura. El consagrado que escribe bien tiene mucho que aportar.</p>
+          <ul class="herr-tips">
+            <li>Publicaciones regulares de calidad (mejor semanal que diario)</li>
+            <li>Reflexiones sobre el Evangelio dominical</li>
+            <li>Artículos sobre espiritualidad y vida consagrada</li>
+            <li>Respuestas a preguntas reales de los jóvenes</li>
+          </ul>
+          <span class="herr-tag">Profundidad y permanencia</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">🔧</span>
+          <h3>Herramientas recomendadas</h3>
+          <p>No hace falta saber programar. Existen herramientas sencillas que permiten crear webs profesionales sin conocimientos técnicos.</p>
+          <ul class="herr-tips">
+            <li>WordPress: el más flexible y completo</li>
+            <li>Wix / Squarespace: más sencillos, muy visuales</li>
+            <li>Google Sites: gratis y fácil para empezar</li>
+            <li>Pide ayuda a jóvenes de la comunidad o parroquia</li>
+          </ul>
+          <span class="herr-tag">Accesible para todos</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">📊</span>
+          <h3>Claves para una buena web</h3>
+          <p>Una web bien hecha comunica antes de que se lea una sola palabra. El cuidado visual es también un acto de respeto al visitante y al mensaje.</p>
+          <ul class="herr-tips">
+            <li>Clara, limpia y fácil de navegar</li>
+            <li>Foto de portada que comunique el carisma</li>
+            <li>Textos cortos y directos, párrafos pequeños</li>
+            <li>Actualizada: nada peor que una web con noticias de hace años</li>
+          </ul>
+          <span class="herr-tag">Diseño con sentido</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- REDES -->
+    <div class="herr-divider reveal"></div>
+    <div class="herr-block" id="herr-redes">
+      <div class="herr-big-card">
+        <div>
+          <span class="herr-big-icon">📱</span>
+        </div>
+        <div>
+          <h3>Redes Sociales: el areópago cotidiano</h3>
+          <p>Instagram, X (Twitter), Facebook y WhatsApp son los lugares donde millones de personas pasan parte de su vida. Ignorarlos como consagrado es perder la oportunidad de estar en el nuevo ágora. Pero entrar sin criterios es exponerse a los peores peligros de la vida digital: el narcisismo, la superficialidad, la adicción al "me gusta".</p>
+        </div>
+      </div>
+      <div class="herr-grid">
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">📸</span>
+          <h3>Instagram: belleza y testimonio</h3>
+          <p>Instagram es la red de la imagen y la belleza. Para el consagrado, es el lugar para mostrar que la vida consagrada es hermosa, humana y llena de sentido.</p>
+          <ul class="herr-tips">
+            <li>Fotos y vídeos cortos que muestren la vida real</li>
+            <li>Citas espirituales con diseño cuidado</li>
+            <li>Stories para compartir el día a día con cercanía</li>
+            <li>Evita la sobre-exposición: no todo debe ser público</li>
+          </ul>
+          <span class="herr-tag">Belleza evangelizadora</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">💬</span>
+          <h3>X / Twitter: diálogo y pensamiento</h3>
+          <p>X es el lugar del debate público, las ideas y la conversación intelectual. Un espacio para el diálogo fe-cultura, para cuestionar con elegancia y para proponer perspectivas alternativas.</p>
+          <ul class="herr-tips">
+            <li>Pensamientos breves y profundos sobre fe y vida</li>
+            <li>Participar en debates culturales con serenidad y verdad</li>
+            <li>Seguir y citar a pensadores, teólogos, santos</li>
+            <li>Cuidado con la crispación: el consagrado es voz de paz</li>
+          </ul>
+          <span class="herr-tag">Diálogo fe-cultura</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">💚</span>
+          <h3>WhatsApp: comunidad cercana</h3>
+          <p>WhatsApp es la red del círculo íntimo. Para el consagrado es un instrumento valioso de acompañamiento, comunicación con la comunidad y pastoral de cercanía.</p>
+          <ul class="herr-tips">
+            <li>Grupos de oración y lectio divina compartida</li>
+            <li>Acompañamiento cercano a personas en proceso</li>
+            <li>Noticias y avisos de comunidad y pastoral</li>
+            <li>Establece horarios: no estar disponible 24h es sano</li>
+          </ul>
+          <span class="herr-tag">Pastoral de cercanía</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">📋</span>
+          <h3>Criterios para todas las redes</h3>
+          <p>Más allá de cada plataforma, hay principios que el consagrado debe aplicar en todas: identidad, coherencia, pudor emocional y orientación a Cristo.</p>
+          <ul class="herr-tips">
+            <li>Tu perfil debe decir quién eres de verdad</li>
+            <li>Nunca publiques en caliente: espera, ora, luego decide</li>
+            <li>El consagrado señala a Jesús, no a sí mismo</li>
+            <li>Cero exposición de intimidad comunitaria sin permiso</li>
+          </ul>
+          <span class="herr-tag">Principios transversales</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PODCAST -->
+    <div class="herr-divider reveal"></div>
+    <div class="herr-block" id="herr-podcast">
+      <div class="herr-big-card">
+        <div>
+          <span class="herr-big-icon">🎙️</span>
+        </div>
+        <div>
+          <h3>Podcast y Audio: la voz que acompaña</h3>
+          <p>El podcast es el medio de la intimidad y el acompañamiento. Se escucha mientras se camina, se cocina, se conduce. Llega a la persona en momentos de soledad y puede ser una voz que acompaña en el camino espiritual. Spotify, Apple Podcasts, iVoox: estos canales permiten llegar con profundidad a quienes buscan.</p>
+        </div>
+      </div>
+      <div class="herr-grid">
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">🎧</span>
+          <h3>Formatos de podcast espiritual</h3>
+          <p>El audio espiritual tiene formatos propios que conectan profundamente con quienes buscan a Dios en medio de la vida cotidiana.</p>
+          <ul class="herr-tips">
+            <li>Meditaciones guiadas de 10-15 minutos</li>
+            <li>Comentario del Evangelio del día</li>
+            <li>Entrevistas a consagrados sobre su vocación</li>
+            <li>Series sobre espiritualidad, santos, vida consagrada</li>
+          </ul>
+          <span class="herr-tag">Medio de interioridad</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">🎚️</span>
+          <h3>Producción básica de calidad</h3>
+          <p>Un buen podcast no requiere estudio profesional, pero sí un mínimo de cuidado técnico. La voz debe llegar limpia y cálida.</p>
+          <ul class="herr-tips">
+            <li>Micrófono USB básico (50-80€): transformador de calidad</li>
+            <li>Grabar en habitación con alfombra y cortinas (amortiguan el eco)</li>
+            <li>Audacity (gratis) para editar y limpiar el audio</li>
+            <li>Distribución gratuita: Anchor (Spotify), iVoox</li>
+          </ul>
+          <span class="herr-tag">Accesible y profesional</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">🗓️</span>
+          <h3>Constancia y comunidad</h3>
+          <p>El podcast crece despacio pero con fidelidad. La constancia es más importante que la perfección. Una comunidad pequeña de oyentes fieles vale más que miles de oyentes casuales.</p>
+          <ul class="herr-tips">
+            <li>Publica con regularidad: mejor 1 episodio semanal que 5 irregulares</li>
+            <li>Responde a los comentarios y preguntas de los oyentes</li>
+            <li>Crea comunidad alrededor del podcast (grupo de escucha)</li>
+            <li>Colabora con otros consagrados: la variedad enriquece</li>
+          </ul>
+          <span class="herr-tag">Constancia evangelizadora</span>
+        </div>
+        <div class="herr-card reveal">
+          <span class="herr-card-icon">🌙</span>
+          <h3>El podcast como oración</h3>
+          <p>Los mejores podcasts espirituales no son conferencias: son compartir la oración y la vida interior con quienes no tienen con quién orar.</p>
+          <ul class="herr-tips">
+            <li>Graba desde la oración, no desde el escritorio</li>
+            <li>Incluye momentos de silencio: también silencio se comparte</li>
+            <li>Finaliza siempre con una oración o bendición</li>
+            <li>Recuerda que alguien te escucha en soledad: eres compañía</li>
+          </ul>
+          <span class="herr-tag">Oración compartida</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ═══ FORMACION ═══ -->
+<section class="formacion" id="formacion">
+  <div class="container">
+    <span class="section-label reveal">📚 Áreas de formación</span>
+    <h2 class="section-title reveal">Formarte para<br><em style="font-style:italic;color:var(--deep)">habitar con sabiduría</em></h2>
+    <p class="section-sub reveal">La formación integral del consagrado en la era digital va más allá de la técnica. Abarca la persona entera: mente, corazón y misión.</p>
+
+    <div class="form-tabs">
+      <button class="tab-btn active" onclick="showTab('humanista', this)">Humana</button>
+      <button class="tab-btn" onclick="showTab('espiritual', this)">Espiritual</button>
+      <button class="tab-btn" onclick="showTab('pastoral', this)">Pastoral</button>
+      <button class="tab-btn" onclick="showTab('tecnica', this)">Técnica</button>
+    </div>
+
+    <div class="tab-content active" id="tab-humanista">
+      <div class="form-cards">
+        <div class="form-card reveal"><span class="form-icon">🧠</span><h4>Pensamiento crítico digital</h4><p>Aprender a leer el sistema: quién está detrás de las plataformas, cómo funcionan los algoritmos, qué intereses mueven las redes. Hermenéutica mediática aplicada a la pastoral.</p></div>
+        <div class="form-card reveal"><span class="form-icon">💬</span><h4>Comunicación auténtica</h4><p>La diferencia entre comunicar y comunicarse. Aprender a escuchar antes de responder. La mayéutica socrática aplicada a la red: sacar lo mejor del otro mediante las preguntas adecuadas.</p></div>
+        <div class="form-card reveal"><span class="form-icon">🎭</span><h4>Identidad y consistencia</h4><p>Integrar pasado, presente y futuro en una "historia de salvación". Superar la identidad fragmentada y construir una personalidad polifónica y unificada alrededor de la vocación.</p></div>
+        <div class="form-card reveal"><span class="form-icon">⏳</span><h4>Gestión del tiempo digital</h4><p>El tiempo no es neutral. Aprender a priorizar, a decir no, a proteger espacios esenciales. La libertad se ejercita también apagando la pantalla cuando no sirve a la misión.</p></div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-espiritual">
+      <div class="form-cards">
+        <div class="form-card reveal"><span class="form-icon">🕯️</span><h4>Interioridad y silencio</h4><p>Cultivar la "soledad sonora" de San Juan de la Cruz. El silencio relacional no es vacío sino escucha activa. Necesario para elaborar el pensamiento y evitar la charlatanería digital.</p></div>
+        <div class="form-card reveal"><span class="form-icon">📿</span><h4>Ascética digital</h4><p>La libertad requiere la capacidad de custodiar el corazón y la vista. Autonomía y conciencia crítica son prerrequisitos para el uso responsable y misionero de la tecnología.</p></div>
+        <div class="form-card reveal"><span class="form-icon">✨</span><h4>Discernimiento de espíritus</h4><p>¿Qué espíritu hay detrás de este contenido, de esta plataforma, de este uso? Aplicar el discernimiento ignaciano al mundo digital: consolación y desolación también en la red.</p></div>
+        <div class="form-card reveal"><span class="form-icon">🌅</span><h4>Quaerere Deum en la red</h4><p>"Buscar a Dios" como norte permanente. ¿Encuentro a Dios en la red? ¿Ayudo a otros a encontrarle? La pregunta vocacional orienta toda presencia y misión digital.</p></div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-pastoral">
+      <div class="form-cards">
+        <div class="form-card reveal"><span class="form-icon">💌</span><h4>Acompañamiento espiritual online</h4><p>Principios y límites del acompañamiento a distancia. Lo digital puede abrir la puerta; el encuentro personal cierra el abrazo. Prudencia y pudor emocional en todo el proceso.</p></div>
+        <div class="form-card reveal"><span class="form-icon">🏛️</span><h4>Comunidades digitales de fe</h4><p>Cómo crear espacios digitales que sean verdaderos "lugares humanos": de diálogo, oración, solidaridad y encuentro con lo sagrado en medio de la vida cotidiana.</p></div>
+        <div class="form-card reveal"><span class="form-icon">👥</span><h4>Pastoral juvenil digital</h4><p>Los jóvenes viven en la red. Ir donde ellos están, con su lenguaje y sus formatos, sin perder la profundidad del mensaje evangélico ni la identidad consagrada.</p></div>
+        <div class="form-card reveal"><span class="form-icon">🌐</span><h4>Evangelización en redes</h4><p>Estrategias concretas: testimonios, contenidos de valor, belleza artística, preguntas que invitan a pensar, espacios de oración online. El consagrado como presencia evangélica significativa.</p></div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-tecnica">
+      <div class="form-cards">
+        <div class="form-card reveal"><span class="form-icon">📱</span><h4>Redes sociales con sentido</h4><p>Conocer cómo funcionan Instagram, YouTube, TikTok, Twitter/X. Qué formatos funcionan para qué mensajes. Cómo usar las herramientas sin que las herramientas te usen a ti.</p></div>
+        <div class="form-card reveal"><span class="form-icon">🎬</span><h4>Producción de contenido</h4><p>Vídeo, audio, texto, imagen: fundamentos de comunicación visual y narrativa para el anuncio evangélico. La competencia técnica mínima al servicio del testimonio personal.</p></div>
+        <div class="form-card reveal"><span class="form-icon">🔒</span><h4>Seguridad y privacidad</h4><p>Proteger los datos propios y de los demás. Entender los riesgos de la exposición digital. Configurar adecuadamente la privacidad en cada plataforma que uses para la misión.</p></div>
+        <div class="form-card reveal"><span class="form-icon">🤖</span><h4>Inteligencia Artificial</h4><p>Conocer las posibilidades y límites de la IA. Usarla para la formación y la misión, sin delegar en ella la responsabilidad de pensar, discernir, relacionarse y testimoniar.</p></div>
+      </div>
+    </div>
+
+    <div style="margin-top:4rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.9rem;margin-bottom:0.5rem;" class="reveal">Preguntas frecuentes del consagrado digital</h3>
+      <div class="accordion">
+        <div class="acc-item reveal">
+          <div class="acc-header" onclick="toggleAcc(this)"><span>¿Debo tener presencia en redes sociales?</span><span class="acc-arrow">▼</span></div>
+          <div class="acc-body"><div class="acc-body-inner">No hay una respuesta única. Lo importante es el discernimiento: ¿para qué? ¿con qué criterios? ¿con qué formación previa? La presencia digital no es una obligación ni una moda, sino una posible forma de misión. Lo que sí es obligatorio es tener criterios claros y una identidad sólida antes de entrar en cualquier plataforma.</div></div>
+        </div>
+        <div class="acc-item reveal">
+          <div class="acc-header" onclick="toggleAcc(this)"><span>¿Cómo evangelizar en la red sin parecer un "vendedor de Dios"?</span><span class="acc-arrow">▼</span></div>
+          <div class="acc-body"><div class="acc-body-inner">La clave está en ser testigo, no propagandista. Comunicar desde la experiencia personal, no desde la institución. Compartir lo que vives, lo que te mueve, lo que te alegra y lo que te desafía. La autenticidad es el mejor antídoto contra el proselitismo. La gente quiere ver a alguien que vive con coherencia lo que anuncia.</div></div>
+        </div>
+        <div class="acc-item reveal">
+          <div class="acc-header" onclick="toggleAcc(this)"><span>¿Cuánto tiempo es razonable pasar en la red?</span><span class="acc-arrow">▼</span></div>
+          <div class="acc-body"><div class="acc-body-inner">La pregunta no es tanto cuánto tiempo, sino con qué calidad de presencia y para qué fin. Una hora de presencia consciente y misionera es mejor que cinco horas de consumo pasivo. Lo que sí es claro: si el tiempo en red supera al tiempo de oración, de comunidad real y de encuentro personal, hay que revisar con urgencia las prioridades.</div></div>
+        </div>
+        <div class="acc-item reveal">
+          <div class="acc-header" onclick="toggleAcc(this)"><span>¿Puede la red sustituir el acompañamiento espiritual?</span><span class="acc-arrow">▼</span></div>
+          <div class="acc-body"><div class="acc-body-inner">No. La tecnología no puede reemplazar un abrazo, ni la mirada, ni el sacramento. Lo digital puede ser un puente, un primer paso, una continuación. Pero la relación de acompañamiento espiritual necesita del cuerpo, del tiempo compartido, del silencio real. Lo digital debe conducir siempre a lo sacramental y personal.</div></div>
+        </div>
+        <div class="acc-item reveal">
+          <div class="acc-header" onclick="toggleAcc(this)"><span>¿Qué tipo de contenido es más evangelizador en la red?</span><span class="acc-arrow">▼</span></div>
+          <div class="acc-body"><div class="acc-body-inner">El que es auténtico, bello y apunta hacia algo más grande que uno mismo. El testimonio personal vivido. La belleza que enamora y saca al ser humano de su ensimismamiento. Las preguntas que abren horizontes. El humor sano. El dolor compartido con esperanza. En definitiva: todo aquello que muestra que en Cristo se encuentra la respuesta al deseo humano de sentido y afecto.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cita-section">
+  <p class="big-cita">"No se trata de defendernos de ellas, sino <em>de aprender a usarlas en modo responsable</em> como factor de humanización."</p>
+  <p class="cita-autor">— Martín Carbajo Núñez OFM · Vida Consagrada y Cultura Digital</p>
+</div>
+
+<footer>
+  <div class="footer-cross">✝</div>
+  <p>Recurso formativo para jóvenes consagrados en la era digital.<br>Basado en la investigación de Martín Carbajo Núñez OFM y documentos de la Vida Consagrada.<br><br>
+  <span style="color:var(--gold);font-family:'Space Mono',monospace;font-size:0.75rem;">Habitar con sabiduría · Testigos en primera persona · Quaerere Deum</span></p>
+</footer>
+
+<script>
+  // ── Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => obs.observe(el));
+
+
+  // ── Formación tabs
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ── Accordion
+  function toggleAcc(header) {
+    header.parentElement.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
